@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ada surat untukmu</title>
+<meta name="claude:search" content="Surat digital interaktif: ketuk amplop, surat dan foto polaroid muncul. Latar putih dengan hati, bintang, pita, dan mata lucu. Kartu ucapan pop-up.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS: tampilan (warna, amplop, animasi) ===== */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#3b342c;font-family:Caveat,cursive;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;padding:16px;text-align:center}
+h1{font-size:2.4rem}
+#stage{position:relative;width:min(88vw,400px);aspect-ratio:1/1.15;cursor:pointer}
+/* Amplop */
+.env,.back,.front,.flap{position:absolute;left:0;width:100%}
+.env{bottom:0;height:54%;perspective:900px}
+.back{inset:0;background:#b8945f;border-radius:8px}
+.front{inset:0;background:#d9b884;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 8px 8px}
+.flap{top:0;height:58%;background:#cda972;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s,z-index 0s .25s;z-index:4}
+/* Surat dan foto */
+.paper,.photo{position:absolute;z-index:2;background:#fff;box-shadow:0 2px 12px #0003;transition:transform .8s .4s cubic-bezier(.3,1.4,.5,1)}
+.paper{left:7%;width:68%;height:84%;bottom:5%;padding:16px;text-align:left;font-size:1.15rem;line-height:1.15;overflow:hidden;white-space:pre-wrap}
+.photo{right:4%;bottom:10%;width:42%;padding:7px 7px 24px;transform:rotate(3deg)}
+.pic{aspect-ratio:1;background:#e8eef2 center/cover;display:grid;place-items:center;font-size:1.2rem}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .paper{transform:translateY(-52%) rotate(-5deg)}
+.open .photo{transform:translateY(-55%) rotate(8deg)}
+/* Hiasan */
+.d{position:absolute;z-index:5;font-size:2.6rem;line-height:1;pointer-events:none}
+.eye{display:inline-block;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #222}
+.eye::after{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#111;margin:10px 0 0 7px}
+button{font:700 1.3rem Caveat,cursive;background:#c92a37;color:#fff;border:0;border-radius:99px;padding:8px 24px;cursor:pointer;margin:6px}
+/* Pop-up surat */
+dialog{margin:auto;border:0;width:min(92vw,460px);max-height:88vh;padding:26px;box-shadow:0 10px 50px #0004;font:500 1.45rem/1.3 Caveat,cursive;color:#3b342c;background:#fff}
+dialog[open]{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+dialog::backdrop{background:#0006}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+#text{white-space:pre-wrap;text-align:left;outline:1px dashed #ddd;outline-offset:6px;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<h1>Ada surat untukmu</h1>
+<!-- HTML: amplop dan hiasan -->
+<div id="musik" style="width:min(88vw,320px)"></div>
+<div id="stage" role="button" tabindex="0" aria-label="Buka surat">
+  <span class="d" style="left:6%;top:30%"><i class="eye"></i> <i class="eye"></i></span>
+  <span class="d" style="left:-2%;top:52%;color:#c92a37">♥</span>
+  <span class="d" style="right:2%;top:26%;color:#e8b923">★</span>
+  <span class="d" style="right:-3%;top:47%">🎀</span>
+  <div class="env">
+    <div class="back"></div>
+    <div class="paper" id="preview"></div>
+    <div class="photo"><div class="pic" id="pic">foto kita</div></div>
+    <div class="front"></div>
+    <div class="flap"></div>
+  </div>
+</div>
+<button type="button" id="buka">Buka surat</button>
+<p id="hint" style="font-size:1.5rem;margin-top:12px">Ketuk amplopnya</p>
+
+<!-- GANTI ISI SURAT di dalam div "text" -->
+<dialog id="letter" autofocus>
+  <div id="text" contenteditable="true">Hai kamu,
+
+Untuk Eja, Aufa Failza Nasution.
+
+Halooo, Eja. Happy New Year, beyyy.
+
+Jujur, kalau dipikir-pikir lagi, rasanya lucu banget gimana kita bisa sampe di titik ini. Siapa sangka, dari cuma kenal waktu IB Lebaran, yang awalnya aku angkat jadi adek, sekarang malah jadi seseorang yang punya tempat spesial di hidup aku.
+
+Aku masih ingat waktu kita mulai agak deket di Hangar bulan April. Waktu itu aku sempet nanya kamu ulang tahun kapan. Lalu, kita mulai sering ngobrol, surat-suratan, sampai akhirnya pesiar bareng untuk pertama kalinya. Dari minggu itu aku mulai catching feelings sama kamu, walaupun mungkin saat itu aku belum sepenuhnya sadar.
+
+Ada satu momen yang sampe sekarang masih aku inget. Waktu ATM aku hilang, kamu jadi salah satu orang yang bikin aku tetap tenang. Di saat aku lagi panik, kamu malah ga buat aku makin panik, tapi berarti banget buat aku. Dari situ aku mulai sadar kalau kamu punya sesuatu yang beda. Kamu bikin aku merasa tenang, dan tanpa sadar aku mulai kepikiran, "I think she's the one."
+dan gara gara itu kamu harus bayarin makanan aku dulu. Sementara aku waktu itu  beliin kamu UNGU sampai harus ngutang ke gusti dulu, WKWKKWWK. Terus ada pesiar kedua kita ke Braga, naik mobil bareng, dan kamu ngasih aku blind box macan. Teruuuusss, cokelat-cokelat kecil dari aku juga mulai sering dateng.
+
+Terus ada pas remed, waktu kita ke perpustakaan dan Caca tiba-tiba nanya, "Bang, lu suka sama dia?" Aku malah balik nanya, "Kalau pertanyaan dibalik gimana?" dan dia cuma senyum-senyum. Kayaknya dari situ aku tau kamu juga BENER suka sama aku 
+
+Masuk IB kenaikan kelas, kita makin dekat. Sering VC-an, sering ngobrol, sampai akhirnya kita main lagi ke Blok M. Aku masih ingat banget waktu kamu modus gandeng tangan aku pas nyebrang. HAHAHA. Dan akhirnya, tanggal 10 Juli, di Blok M, kita resmi jadi kita. Aku masih inget perjalanan pulangnya, waktu aku memberanikan diri buat nembak kamu sambil ngasih bunga. Salah satu keputusan terbaik yang pernah aku ambil tahun ini.
+
+Setelah itu, kita masuk Krida lagi. Awal-awal sering main ke Kiara, sampai muncul cerita dan masalah yang bikin kita berdua down. Aku tahu waktu itu bukan masa yang mudah buat kita. Ada banyak hal yang mungkin bikin kita capek, sedih, bahkan sempat mempertanyakan keadaan. Tapi satu hal yang aku syukuri, kita nggak menyerah satu sama lain. Kita tetap saling nguatin, saling nyemangatin, dan akhirnya berhasil melewati semuanya. Terima kasih karena waktu itu kamu tetap bertahan dan mau jalan bareng aku.
+
+Kita juga punya banyak cerita dari jalan-jalan bareng tursor, walaupun disinisin teteh dan walaupun hampir selalu ada aja ngambek-ngambek kecilnya. Tapi justru itu yang bikin perjalanan kita punya warna sendiri. Aku juga nggak bakal lupa pesiar bareng setelah pacaran, tepatnya pas kamu IK 30th RUNNN. YEAYYY! Rasanya senang banget akhirnya bisa punya momen seperti itu sebagai pacal.
+
+Sampai akhirnya IB Desember datang. Kita mulai punya kesempatan buat main tanpa canggung untuk pertama kalinya. Walaupun menurut kamu style kamu waktu itu jelek, aku tetap merasa kamu bagus kok. HAHAHA. Buat aku, hal-hal kecil seperti bisa menghabiskan waktu bareng kamu tanpa harus merasa canggung itu sudah jadi kebahagiaan tersendiri.
+
+Eja, sekarang kita sudah sampai di penghujung 2026. Jujur, aku sama sekali nggak menyangka kalau tahun ini bakal mempertemukan aku sama seseorang seperti kamu. Bahkan, awal tahun aku nggak pernah kepikiran kalau di tahun 2026 aku bakal punya pacar, apalagi seseorang yang ceritanya bakal sepanjang ini. Dari adek asuh, teman ngobrol, teman surat-suratan, teman pesiar, sampai akhirnya jadi orang yang aku panggil sayang.
+
+Thank you for being part of my 2026. Thank you karena sudah hadir, sudah mau mengenal aku lebih jauh, sudah memberikan banyak cerita, perhatian, waktu, dan kasih sayang. Terima kasih juga karena sudah mau menerima segala kekurangan aku, menghadapi sifat aku, dan tetap menemani aku di hari-hari yang nggak selalu mudah.
+
+Aku mungkin nggak selalu jadi pasangan yang sempurna. Kadang masih suka bikin kamu kesel, kadang kurang peka, kadang ada salah dalam memperlakukan kamu. Tapi aku harap kamu tahu kalau aku selalu ingin belajar jadi lebih baik, bukan cuma untuk diri aku sendiri, tapi juga untuk hubungan kita.
+
+Di tahun yang baru ini, aku punya banyak harapan buat kita. Semoga kita semakin dewasa dalam menghadapi masalah, semakin sabar dalam memahami satu sama lain, semakin banyak tertawa, semakin banyak cerita, dan semakin sedikit hal yang bikin kita saling sedih. Semoga kita selalu punya alasan untuk memilih satu sama lain, bahkan ketika keadaan sedang nggak mudah.
+
+Dan satu harapan yang paling aku inginkan, semoga perjalanan Taruna AAU dan AKPOL kita nantinya bisa dipertemukan dalam satu tujuan yang sama. Semoga semua perjuangan, jarak, kesibukan, dan cita-cita yang kita kejar nggak menjadi alasan untuk menjauh, tetapi justru menjadi alasan untuk saling mendukung dan bangga satu sama lain. sebangsa dan se tanah air. Aku pengen liat kamu berhasil dengan segala impian kamu, dan aku juga ingin kamu ada saat aku berhasil dengan impian aku.
+
+I hope it's still you in every new year. Semoga kita nggak berhenti di cerita tahun 2026 saja. Semoga masih ada banyak tanggal 10 Juli berikutnya, banyak pesiar berikutnya ( semoga dengan seragam coklat ), 
+
+Aku nggak tahu perjalanan kita ke depannya bakal seperti apa. Tapi aku berharap, selama apa pun perjalanan itu, kita tetap memilih untuk berjalan bersama.
+
+Happy New Year, Eja. Thank you for making 2026 a year I'll always remember. I'm so lucky to have met you, and I'm so grateful that out of all the possibilities, we ended up finding each other.
+
+I love you, bey. Let's make more memories, achieve our dreams, and stay together for a long, long, long time.
+
+With Lovee - Lelee</div>
+  <button id="choose">Pilih foto</button>
+  <button id="close">Tutup surat</button>
+  <input type="file" id="file" accept="image/*" hidden>
+</dialog>
+
+<script>
+// ===== JavaScript: buka amplop, pop-up, pilih foto =====
+const $=id=>document.getElementById(id), stage=$('stage');
+const sync=()=>$('preview').textContent=$('text').innerText;
+sync();
+function open(){
+  if(stage.classList.contains('open')) return $('letter').showModal();
+  stage.classList.add('open');
+  $('hint').textContent='Ketuk lagi untuk membaca';
+  setTimeout(()=>$('letter').showModal(),1500);
+  stage.style.pointerEvents='none';
+  setTimeout(()=>stage.style.pointerEvents='',1600);
+}
+stage.onclick=open;
+$('buka').onclick=open;
+stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(stage.style.pointerEvents!=='none')open()}};
+$('text').oninput=sync;
+$('close').onclick=()=>$('letter').close();
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  $('pic').style.backgroundImage=`url(${URL.createObjectURL(f)})`;
+  $('pic').textContent='';
+};
+
+
+
+</script>
+</body>
+</html>
